@@ -53,6 +53,11 @@ name = "Tags"
 url = "/tags"
 weight = 4
 
+[[menu.Main]]
+name = "Reading List"
+url = "/papers"
+weight = 5
+
 [[params.social]]
 name = "Github"
 icon = "github"

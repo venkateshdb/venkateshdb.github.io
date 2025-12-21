@@ -3,7 +3,7 @@
     <h1>{{ .Title }}</h1>
     {{ .Content }}
 
-    {{ $pages := .Pages.ByTitle }}
+    {{ $pages := .RegularPages.ByTitle }}
 
     <h2>Read</h2>
     <ul>

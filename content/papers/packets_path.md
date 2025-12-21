@@ -1,6 +1,6 @@
 ---
 title: "The Path of a Packet Through the Linux Kernel"
-paper_status: "reading"]
+paper_status: "reading"
 venue: "ArXiv"
 year: "2023"
 author: "Alexander Stephan et. al"

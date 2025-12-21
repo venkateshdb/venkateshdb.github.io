@@ -1,0 +1,41 @@
+{{ define "main" }}
+  <article class="post">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+
+    {{ $pages := .Pages.ByTitle }}
+
+    <h2>Read</h2>
+    <ul>
+      {{ range where $pages "Params.paper_status" "read" }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          {{ with .Params.year }} — {{ . }}{{ end }}
+          {{ with .Params.venue }} ({{ . }}){{ end }}
+        </li>
+      {{ end }}
+    </ul>
+
+    <h2>Reading</h2>
+    <ul>
+      {{ range where $pages "Params.paper_status" "reading" }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          {{ with .Params.year }} — {{ . }}{{ end }}
+          {{ with .Params.venue }} ({{ . }}){{ end }}
+        </li>
+      {{ end }}
+    </ul>
+
+    <h2>Planned</h2>
+    <ul>
+      {{ range where $pages "Params.paper_status" "planned" }}
+        <li>
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          {{ with .Params.year }} — {{ . }}{{ end }}
+          {{ with .Params.venue }} ({{ . }}){{ end }}
+        </li>
+      {{ end }}
+    </ul>
+  </article>
+{{ end }}

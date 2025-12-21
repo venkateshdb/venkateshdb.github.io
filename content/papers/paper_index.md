@@ -1,13 +1,7 @@
 ---
-title: Research Papers
-type: page
+title: "Research Papers"
+type: "page"
 ---
 
 
-List of papers i've read and i have to read, with my thought on it.
-
-## Read
-
-
-
-# TO Read
+A list of papers I’ve read and plan to read.

@@ -40,23 +40,24 @@ weight = 1
 
 [[menu.Main]]
 name = "All posts"
-url = "/posts"
+url = "/posts/"
 weight = 2
 
 [[menu.Main]]
-name = "About"
-url = "/about"
+name = "Tags"
+url = "/tags/"
 weight = 3
 
 [[menu.Main]]
-name = "Tags"
-url = "/tags"
+name = "Reading List"
+url = "/papers/"
 weight = 4
 
 [[menu.Main]]
-name = "Reading List"
-url = "/papers"
+name = "About"
+url = "/about/"
 weight = 5
+
 
 [[params.social]]
 name = "Github"

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Posts on Venkatesh Bellale</title>
+    <link>http://localhost:1313/posts/</link>
+    <description>Recent content in Posts on Venkatesh Bellale</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <copyright>by venkatesh</copyright>
+    <lastBuildDate>Tue, 14 Jan 2025 22:29:31 -0700</lastBuildDate>
+    <atom:link href="http://localhost:1313/posts/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Concurrency Control In Databases</title>
+      <link>http://localhost:1313/posts/concurrency_control/</link>
+      <pubDate>Tue, 14 Jan 2025 22:29:31 -0700</pubDate>
+      <guid>http://localhost:1313/posts/concurrency_control/</guid>
+      <description>&lt;p&gt;In this post we will talk about concurrency control in databases will discuss various types including MVCC.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

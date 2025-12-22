@@ -1,0 +1,151 @@
+
+
+html.dark {
+  --papers-accent: #9375fd;
+  --papers-bg: #121212;
+  --papers-row: #171717;
+  --papers-row-alt: #1c1c1c;
+  --papers-border: rgba(255, 255, 255, 0.12);
+  --papers-text: rgba(255, 255, 255, 0.92);
+  --papers-muted: rgba(255, 255, 255, 0.65);
+  --papers-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Keep your section headings, but make them match the table */
+.post h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 2px solid var(--papers-accent);
+  font-size: 1.35rem;
+  color: var(--papers-text);
+}
+
+/* Page title */
+.page-title {
+  margin-bottom: 1.5rem;
+  font-size: 2.2rem;
+  color: var(--papers-text);
+}
+
+/* Slightly soften the post container */
+.post {
+  padding: 1.5rem 0;
+}
+
+/* ------------------------------------------------------------
+   TABLE-LIKE LIST (only apply to lists directly under h2)
+   This avoids changing random lists elsewhere on your site.
+   ------------------------------------------------------------ */
+.post h2 + ul,
+.post h2 + ul.flat {
+  list-style: none;
+  margin: 0 0 2rem 0;
+  padding: 0;
+  background: var(--papers-bg);
+  border: 1px solid var(--papers-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--papers-shadow);
+}
+
+/* Each row */
+.post h2 + ul > li,
+.post h2 + ul.flat > li {
+  margin: 0;
+  padding: 0.95rem 1.05rem;
+  border-bottom: 1px solid var(--papers-border);
+  background: var(--papers-row);
+}
+
+/* Zebra striping */
+.post h2 + ul > li:nth-child(even),
+.post h2 + ul.flat > li:nth-child(even) {
+  background: var(--papers-row-alt);
+}
+
+/* Remove last border */
+.post h2 + ul > li:last-child,
+.post h2 + ul.flat > li:last-child {
+  border-bottom: 0;
+}
+
+/* Turn list item into a 2-column grid (Title | Meta) */
+.post h2 + ul > li,
+.post h2 + ul.flat > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  column-gap: 1rem;
+  row-gap: 0.25rem;
+  align-items: center;
+}
+
+/* Hugo usually renders the two-line markdown inside li as two <p> blocks */
+.post h2 + ul > li > p,
+.post h2 + ul.flat > li > p {
+  margin: 0;
+}
+
+/* Title cell */
+.post h2 + ul > li > p:first-child,
+.post h2 + ul.flat > li > p:first-child {
+  grid-column: 1;
+  font-weight: 600;
+  color: var(--papers-text);
+  min-width: 0;
+}
+
+/* Meta cell (year / venue line) */
+.post h2 + ul > li > p:last-child,
+.post h2 + ul.flat > li > p:last-child {
+  grid-column: 2;
+  text-align: right;
+  color: var(--papers-muted);
+  font-size: 0.95rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Links in title */
+.post h2 + ul > li a,
+.post h2 + ul.flat > li a {
+  color: var(--papers-accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.post h2 + ul > li a:hover,
+.post h2 + ul.flat > li a:hover {
+  border-bottom-color: var(--papers-accent);
+  opacity: 0.95;
+}
+
+/* Row hover: subtle emphasis without shifting layout */
+.post h2 + ul > li:hover,
+.post h2 + ul.flat > li:hover {
+  filter: brightness(1.02);
+}
+
+/* Accessible focus */
+.post h2 + ul > li a:focus-visible,
+.post h2 + ul.flat > li a:focus-visible {
+  outline: 2px solid var(--papers-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Responsive: stack meta below title on small screens */
+@media (max-width: 720px) {
+  .post h2 + ul > li,
+  .post h2 + ul.flat > li {
+    grid-template-columns: 1fr;
+  }
+
+  .post h2 + ul > li > p:last-child,
+  .post h2 + ul.flat > li > p:last-child {
+    grid-column: 1;
+    text-align: left;
+    white-space: normal;
+  }
+}

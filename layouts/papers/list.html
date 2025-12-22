@@ -1,41 +1,54 @@
-{{ define "main" }}
-  <article class="post">
-    <h1>{{ .Title }}</h1>
-    {{ .Content }}
+<!DOCTYPE html>
+<html {{- if (eq .Site.Params.mode "dark") -}}class="dark"{{ end }}>
+{{ partial "header.html" . }}
 
-    {{ $pages := .RegularPages.ByTitle }}
+<body>
+	<div class="container wrapper list">
+		{{ partial "head.html" . }}
 
-    <h2>Read</h2>
-    <ul>
-      {{ range where $pages "Params.paper_status" "read" }}
-        <li>
-          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          {{ with .Params.year }} — {{ . }}{{ end }}
-          {{ with .Params.venue }} ({{ . }}){{ end }}
-        </li>
-      {{ end }}
-    </ul>
+		<h2 class="page-title">{{ .Title }}</h2>
+		
+		{{ .Content }}
 
-    <h2>Reading</h2>
-    <ul>
-      {{ range where $pages "Params.paper_status" "reading" }}
-        <li>
-          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          {{ with .Params.year }} — {{ . }}{{ end }}
-          {{ with .Params.venue }} ({{ . }}){{ end }}
-        </li>
-      {{ end }}
-    </ul>
+		<article class="post">
+			{{ $pages := .RegularPages.ByTitle }}
 
-    <h2>Planned</h2>
-    <ul>
-      {{ range where $pages "Params.paper_status" "planned" }}
-        <li>
-          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          {{ with .Params.year }} — {{ . }}{{ end }}
-          {{ with .Params.venue }} ({{ . }}){{ end }}
-        </li>
-      {{ end }}
-    </ul>
-  </article>
-{{ end }}
+			<h2>Read</h2>
+			<ul>
+				{{ range where $pages "Params.paper_status" "read" }}
+					<li>
+						<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+						{{ with .Params.year }} — {{ . }}{{ end }}
+						{{ with .Params.venue }} ({{ . }}){{ end }}
+					</li>
+				{{ end }}
+			</ul>
+
+			<h2>Reading</h2>
+			<ul>
+				{{ range where $pages "Params.paper_status" "reading" }}
+					<li>
+						<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+						{{ with .Params.year }} — {{ . }}{{ end }}
+						{{ with .Params.venue }} ({{ . }}){{ end }}
+					</li>
+				{{ end }}
+			</ul>
+
+			<h2>Planned</h2>
+			<ul>
+				{{ range where $pages "Params.paper_status" "planned" }}
+					<li>
+						<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+						{{ with .Params.year }} — {{ . }}{{ end }}
+						{{ with .Params.venue }} ({{ . }}){{ end }}
+					</li>
+				{{ end }}
+			</ul>
+		</article>
+	</div>
+
+	{{ partial "footer.html" . }}
+</body>
+
+</html>

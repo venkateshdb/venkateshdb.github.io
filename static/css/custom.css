@@ -3,7 +3,106 @@
    Add your theme customizations here without editing theme files
    ============================================================ */
 
-/* Example: Change primary link color from purple to teal */
+/* Papers/Reading List Section Styling */
+
+/* Enhance h2 headings in the paper list (Read, Reading, Planned) */
+.post h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #3700ff;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+html.dark .post h2 {
+  border-bottom-color: #9375fd;
+  color: #ddd;
+}
+
+/* Style paper list items */
+.post ul li {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background-color: #f9f9f9;
+  border-left: 4px solid #3700ff;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.post ul li:hover {
+  background-color: #f0f0f0;
+  padding-left: 1.25rem;
+}
+
+html.dark .post ul li {
+  background-color: #1a1a1a;
+  border-left-color: #9375fd;
+}
+
+html.dark .post ul li:hover {
+  background-color: #222;
+}
+
+/* Style paper links */
+.post ul li a {
+  font-weight: 500;
+  text-decoration: none;
+  color: #3700ff;
+}
+
+.post ul li a:hover {
+  border-bottom: 2px solid #3700ff;
+}
+
+html.dark .post ul li a {
+  color: #9375fd;
+}
+
+html.dark .post ul li a:hover {
+  border-bottom-color: #9375fd;
+}
+
+/* Paper metadata (year, venue) */
+.post ul li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+/* Separator styling for year and venue */
+.post ul li::after {
+  display: none;
+}
+
+/* Add nice spacing before/after lists */
+.post ul {
+  margin-bottom: 2rem;
+  padding-left: 0;
+}
+
+.post ul.flat {
+  margin: 0;
+  padding: 0;
+}
+
+/* Ensure page title stands out */
+.page-title {
+  margin-bottom: 1.5rem;
+  font-size: 2.2rem;
+  color: #333;
+}
+
+html.dark .page-title {
+  color: #ddd;
+}
+
+/* Add subtle background to the article containing papers */
+.post {
+  padding: 1.5rem 0;
+}
+
+/* Example: Change primary link color (uncomment if desired) */
 /* a {
   color: #0b7285;
 }
@@ -16,36 +115,3 @@ html.dark a,
 html.dark a:hover {
   color: #20c997;
 } */
-
-/* Example: Increase heading sizes slightly */
-/* h1 {
-  font-size: 3rem;
-}
-
-h2 {
-  font-size: 2.3rem;
-} */
-
-/* Example: Add custom styling to code blocks */
-/* code, pre {
-  background-color: #f5f5f5;
-  border-radius: 4px;
-}
-
-html.dark code,
-html.dark pre {
-  background-color: #1a1a1a;
-} */
-
-/* Example: Style blockquotes with a background */
-/* blockquote {
-  background-color: #f9f9f9;
-  padding: 10px 20px;
-  border-radius: 4px;
-}
-
-html.dark blockquote {
-  background-color: #1a1a1a;
-} */
-
-/* Your custom styles go here */

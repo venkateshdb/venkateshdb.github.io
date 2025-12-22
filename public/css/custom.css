@@ -1,0 +1,51 @@
+/* ============================================================
+   Custom CSS for Hugo Ink Theme
+   Add your theme customizations here without editing theme files
+   ============================================================ */
+
+/* Example: Change primary link color from purple to teal */
+/* a {
+  color: #0b7285;
+}
+
+a:hover {
+  border-bottom-color: #0b7285;
+}
+
+html.dark a,
+html.dark a:hover {
+  color: #20c997;
+} */
+
+/* Example: Increase heading sizes slightly */
+/* h1 {
+  font-size: 3rem;
+}
+
+h2 {
+  font-size: 2.3rem;
+} */
+
+/* Example: Add custom styling to code blocks */
+/* code, pre {
+  background-color: #f5f5f5;
+  border-radius: 4px;
+}
+
+html.dark code,
+html.dark pre {
+  background-color: #1a1a1a;
+} */
+
+/* Example: Style blockquotes with a background */
+/* blockquote {
+  background-color: #f9f9f9;
+  padding: 10px 20px;
+  border-radius: 4px;
+}
+
+html.dark blockquote {
+  background-color: #1a1a1a;
+} */
+
+/* Your custom styles go here */

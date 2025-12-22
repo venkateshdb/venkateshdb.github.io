@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ if .Title }}{{ .Title }} - {{ end }}{{ .Site.Title }}</title>
+    {{ if .Site.Params.customCSS }}
+      <link rel="stylesheet" href="{{ .Site.BaseURL }}{{ .Site.Params.customCSS }}">
+    {{ end }}
+  </head>
+  <body>
+    <header>
+      <h1><a href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a></h1>
+    </header>
+    <main>
+      {{ block "main" . }}{{ end }}
+    </main>
+    <footer>
+      <p>&copy; {{ now.Format "2006" }} {{ .Site.Params.author }}{{ with .Site.Params.copyright }} — {{ . }}{{ end }}</p>
+    </footer>
+  </body>
+</html>

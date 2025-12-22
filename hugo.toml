@@ -11,6 +11,8 @@ pygmentscodefencesguesssyntax = true
 
 googleAnalytics = "UA-88167404-2"
 
+disqusShortname = ""
+
 [params]
   avatar = "https://em-content.zobj.net/thumbs/160/openmoji/338/globe-showing-asia-australia_1f30f.png"
   subtitle = "🧠'stroming posts about everything with lots of Emojis 😁"

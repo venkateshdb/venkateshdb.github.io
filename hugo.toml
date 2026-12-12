@@ -1,4 +1,4 @@
-baseURL = "http://localhost:1313/"
+baseURL = "https://venkateshdb.github.io/"
 languageCode = "en-us"
 title = "Venkatesh Bellale"
 theme = "hugo-ink"
@@ -14,48 +14,48 @@ googleAnalytics = "UA-88167404-2"
 disqusShortname = ""
 
 [params]
-  avatar = "https://em-content.zobj.net/thumbs/160/openmoji/338/globe-showing-asia-australia_1f30f.png"
-  subtitle = "🧠'stroming posts about everything with lots of Emojis 😁"
-  mode = "auto"
-  featherIconsCDN = true
-  customCSS = "css/custom.css"
+  description = "Venkatesh Bellale, computer science PhD student at the University of Utah interested in ML systems, networking, and CXL."
+  subtitle = "Computer Science PhD student, University of Utah"
+  avatar = "images/venkatesh-bellale.jpg"
+  images = ["images/venkatesh-bellale.jpg"]
+  email = "venkatesh.bellale@utah.edu"
+  resume = "files/venkatesh-bellale-resume.pdf"
+  cv = "files/venkatesh-bellale-cv.pdf"
   disableDisqusTypes = ["page"]
   mainSections = ["posts"]
 
-[[menu.main]]
-  name = "Home"
-  url = "/"
-  weight = 1
-
-[[menu.main]]
-  name = "All posts"
-  url = "/posts/"
-  weight = 2
-
-[[menu.main]]
-  name = "Tags"
-  url = "/tags/"
-  weight = 3
-
-[[menu.main]]
-  name = "Reading List"
-  url = "/papers/"
-  weight = 4
-
-[[menu.main]]
-  name = "About"
-  url = "/about/"
-  weight = 5
-
 [[params.social]]
-  name = "Github"
-  icon = "github"
+  name = "GitHub"
   url = "https://github.com/venkateshdb"
 
 [[params.social]]
-  name = "Instagram"
-  icon = "instagram"
-  url = "https://instagram.com/venky.be"
+  name = "LinkedIn"
+  url = "https://www.linkedin.com/in/venkateshdb/"
+
+[[menu.main]]
+  name = "Home"
+  pageRef = "/"
+  weight = 1
+
+[[menu.main]]
+  name = "Publications"
+  pageRef = "/publications"
+  weight = 2
+
+[[menu.main]]
+  name = "Resume & CV"
+  pageRef = "/resume"
+  weight = 3
+
+[[menu.main]]
+  name = "Writing"
+  pageRef = "/posts"
+  weight = 4
+
+[[menu.main]]
+  name = "Reading List"
+  pageRef = "/papers"
+  weight = 5
 
 [taxonomies]
   tag = "tags"

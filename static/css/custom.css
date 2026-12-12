@@ -1,0 +1,255 @@
+:root {
+    --section-line: #e5e5e5;
+}
+
+html.dark {
+    --section-line: #383838;
+}
+
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 1rem;
+    padding: .5rem;
+    background: Canvas;
+    transform: translateY(-110%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+.header {
+    margin: 0;
+    padding: 0;
+}
+
+.header .site-title {
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+.profile-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(6rem, 23vw, 10rem);
+    align-items: center;
+    gap: clamp(1rem, 4vw, 2.5rem);
+}
+
+.profile-header .site-title {
+    font-size: clamp(2rem, 5.5vw, 3.1rem);
+    font-weight: 650;
+    letter-spacing: -.045em;
+}
+
+.profile-role {
+    margin: .65rem 0 .5rem;
+}
+
+.profile-email {
+    margin: 0;
+}
+
+.profile-photo {
+    width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+.profile-links,
+.site-nav,
+.research-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+}
+
+.profile-links,
+.site-nav,
+.research-byline,
+.research-venue,
+.research-links {
+    font-size: .94rem;
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1.05rem 0 1.75rem;
+    padding: .6rem 0;
+    border-block: 1px solid var(--section-line);
+}
+
+.header .header-nav nav {
+    flex: 1;
+    padding: 0;
+    border: 0;
+}
+
+.header .site-nav li {
+    margin: 0;
+}
+
+.header .site-nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: .25em;
+}
+
+.header .scheme-toggle {
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: .25rem;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+}
+
+.header .scheme-toggle:not([hidden]) {
+    display: grid;
+    place-items: center;
+}
+
+.header .scheme-toggle:hover {
+    background: var(--section-line);
+}
+
+.scheme-toggle svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.container :is(h1, h2, h3, h4, h5, h6, .site-title) a,
+.container :is(h1, h2, h3, h4, h5, h6, .site-title) a:hover {
+    color: inherit;
+    opacity: 1;
+    border-bottom: 0;
+}
+
+.container :is(h1, h2, h3, h4, h5, h6) a:hover {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+
+.home-section h2 {
+    margin: 0 0 .75rem;
+    font-size: 1.45rem;
+    font-weight: 650;
+}
+
+.home-section + .home-section {
+    margin-top: 1.8rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--section-line);
+}
+
+.personal-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 7fr);
+    gap: clamp(.5rem, 2vw, .95rem);
+    margin-top: .75rem;
+}
+
+.personal-gallery-column {
+    display: grid;
+    align-content: start;
+    gap: inherit;
+}
+
+.personal-gallery-column + .personal-gallery-column {
+    margin-top: clamp(.65rem, 3vw, 1.4rem);
+}
+
+.personal-gallery figure {
+    position: relative;
+    text-align: left;
+}
+
+.personal-gallery a {
+    display: block;
+}
+
+.personal-gallery a:hover {
+    border: 0;
+    opacity: 1;
+}
+
+.personal-gallery a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.personal-gallery img {
+    width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+.personal-gallery .crop-polar-bear {
+    /* Visible bounds in the 640px original: x 116–544, y 51–580. */
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 428 / 529;
+}
+
+.personal-gallery .crop-polar-bear img {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: calc(640 / 428 * 100%);
+    max-width: none;
+    transform: translate(-18.125%, -7.96875%);
+}
+
+.personal-gallery figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: .4rem .55rem;
+    background: rgba(0, 0, 0, .8);
+    color: #fff;
+    font-size: .85rem;
+    line-height: 1.4;
+    pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .personal-gallery figcaption {
+        opacity: 0;
+    }
+
+    .personal-gallery figure:hover figcaption,
+    .personal-gallery figure:focus-within figcaption {
+        opacity: 1;
+    }
+}
+
+.research-entry {
+    margin-top: 1.2rem;
+}
+
+.research-entry h2,
+.research-entry h3 {
+    margin: 0 0 .15rem;
+    font-size: 1.1rem;
+    font-weight: 650;
+}
+
+.research-byline,
+.research-venue {
+    margin: 0;
+    line-height: 1.65;
+}
+
+@media (max-width: 430px) {
+    .profile-header {
+        align-items: start;
+        grid-template-columns: minmax(0, 1fr) 4.25rem;
+    }
+
+    .profile-photo {
+        margin-top: .15rem;
+    }
+}

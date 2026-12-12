@@ -1,45 +1,23 @@
-document.addEventListener("DOMContentLoaded", function(){
-  var toggle = document.getElementById("scheme-toggle");
+const toggle = document.getElementById("scheme-toggle");
 
-  var scheme = "light";
-  var savedScheme = localStorage.getItem("scheme");
+if (toggle) {
+  const root = document.documentElement;
+  const saved = localStorage.getItem("scheme");
+  const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
 
-  var container = document.getElementsByTagName("html")[0];
-  var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-  if (prefersDark) {
-    scheme = "dark";
+  function applyScheme(dark) {
+    root.classList.toggle("dark", dark);
+    toggle.setAttribute("aria-pressed", String(dark));
+    toggle.innerHTML = (dark ? feather.icons.sun : feather.icons.moon).toSvg({
+      "aria-hidden": "true"
+    });
   }
 
-  if(savedScheme) {
-    scheme = savedScheme;
-  }
-
-  if(scheme == "dark") {
-    darkscheme(toggle, container);
-  } else {
-    lightscheme(toggle, container);
-  }
-
+  applyScheme(saved ? saved === "dark" : prefersDark);
+  toggle.hidden = false;
   toggle.addEventListener("click", () => {
-    if (toggle.className === "light") {
-      darkscheme(toggle, container);
-    } else if (toggle.className === "dark") {
-      lightscheme(toggle, container);
-    }
+    const dark = !root.classList.contains("dark");
+    applyScheme(dark);
+    localStorage.setItem("scheme", dark ? "dark" : "light");
   });
-});
-
-function darkscheme(toggle, container) {
-  localStorage.setItem("scheme", "dark");
-  toggle.innerHTML = feather.icons.sun.toSvg();
-  toggle.className = "dark";
-  container.className = "dark";
-}
-
-function lightscheme(toggle, container) {
-  localStorage.setItem("scheme", "light");
-  toggle.innerHTML = feather.icons.moon.toSvg();
-  toggle.className = "light";
-  container.className = "";
 }

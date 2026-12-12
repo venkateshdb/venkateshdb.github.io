@@ -1,0 +1,23 @@
+- title: Offloading the Fully Sharded Data Parallel Reduce-Scatter with Gradient Quantization and Error Feedback to the Data Processing Unit
+  authors: Venkatesh Bellale
+  type: Master’s thesis
+  venue: University of Utah
+  year: 2026
+  summary: DPU-FSDP compresses and exchanges gradients on a BlueField-2 DPU. My evaluation measures the trade-off between reduced network traffic and the DPU’s memory-bandwidth limit.
+  links:
+    - label: Thesis PDF
+      url: files/bellale-ms-thesis-2026.pdf
+    - label: Code
+      url: https://github.com/venkateshdb/smartnic_fsdp
+
+- title: When Does Offloading FSDP's Reduce-Scatter to a DPU Actually Pay Off?
+  authors: Venkatesh Bellale, Ryan Stutsman, Vivek Srikumar, and Robert Ricci
+  type: Conference poster
+  venue: PyTorch Conference North America
+  year: 2026
+  summary: We presented when offloading can speed up training and how gradient quantization with error feedback affected training loss and perplexity.
+  links:
+    - label: Poster PDF
+      url: files/pytorch-2026-poster.pdf
+    - label: Conference program
+      url: https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule-posters/?id=1295254

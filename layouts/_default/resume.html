@@ -1,0 +1,7 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  <ul>
+    <li><a href="{{ .Site.Params.resume | relURL }}">Resume (PDF)</a></li>
+    <li><a href="{{ .Site.Params.cv | relURL }}">Academic CV (PDF)</a></li>
+  </ul>
+{{ end }}

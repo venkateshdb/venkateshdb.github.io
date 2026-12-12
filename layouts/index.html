@@ -1,0 +1,34 @@
+{{ define "main" }}
+  <section class="home-section" aria-labelledby="about">
+    <h2 id="about">About</h2>
+    <div class="markdown">{{ .Content }}</div>
+  </section>
+
+  <section class="home-section" aria-labelledby="selected-work">
+    <h2 id="selected-work">Selected publications</h2>
+    {{ partial "research-list.html" (dict "entries" (first 2 .Site.Data.research) "heading" "h3") }}
+  </section>
+
+  {{ with .Params.personal }}
+    <section class="home-section" aria-labelledby="personal">
+      <h2 id="personal">Personal</h2>
+      <p>{{ . }}</p>
+      {{ with $.Params.gallery }}
+        <div class="personal-gallery">
+          {{ range . }}
+            <div class="personal-gallery-column">
+              {{ range .images }}
+                <figure>
+                  <a href="{{ .src | relURL }}"{{ with .crop }} class="crop-{{ . }}"{{ end }}>
+                    <img src="{{ .src | relURL }}" alt="{{ .alt }}" width="{{ .width }}" height="{{ .height }}" loading="lazy">
+                  </a>
+                  <figcaption>{{ .caption }}</figcaption>
+                </figure>
+              {{ end }}
+            </div>
+          {{ end }}
+        </div>
+      {{ end }}
+    </section>
+  {{ end }}
+{{ end }}

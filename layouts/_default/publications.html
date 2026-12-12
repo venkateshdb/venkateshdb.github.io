@@ -1,0 +1,5 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ partial "research-list.html" (dict "entries" (sort .Site.Data.research "year" "desc") "heading" "h2" "showSummary" true) }}
+{{ end }}

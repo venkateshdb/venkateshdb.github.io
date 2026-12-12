@@ -1,0 +1,172 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[
+    top=0.4in,
+    bottom=0.6in,
+    left=0.6in,
+    right=0.6in
+]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Venkatesh Bellale - Curriculum Vitae},pdfauthor={Venkatesh Bellale}}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage{array}
+
+\setlength{\parindent}{1pt}
+\setlength{\parskip}{3pt}
+\setlist[itemize]{itemsep=0.5pt, topsep=0pt,leftmargin=*}
+\pagestyle{plain}
+
+\usepackage[compact]{titlesec}
+\titlespacing*{\section}{0pt}{5pt}{5pt} 
+
+\begin{document}
+
+%====================
+% Header
+%====================
+\begin{center}
+    {\Huge \textbf{Venkatesh Bellale}}\\[10pt]
+    \small
+    \href{mailto:venkatesh.bellale@utah.edu}{venkatesh.bellale@utah.edu} \,\textbullet{}\,
+    \href{https://github.com/venkateshdb}{github.com/venkateshdb} \,\textbullet{}\,
+    \href{https://linkedin.com/in/venkateshdb}{linkedin.com/in/venkateshdb} \,\textbullet{}\,
+    \href{https://venkateshdb.github.io/}{Website}
+\end{center}
+
+\vspace{0.5em}
+\hrule
+\vspace{0.5em}
+
+%====================
+% Research Interests
+%====================
+\section*{Research Interests}
+
+ML systems and networking, distributed training and inference, SmartNICs and
+in-network computing, and disaggregated memory. Currently exploring Compute
+Express Link (CXL).
+
+%====================
+% Education
+%====================
+\section*{Education}
+
+\textbf{University of Utah}, Kahlert School of Computing \hfill Salt Lake City, UT \\
+PhD in Computer Science \hfill Aug. 2026 -- Present \\
+Advised by Robert Ricci in the Flux Research Group.
+
+\textbf{University of Utah}, Kahlert School of Computing \hfill Salt Lake City, UT \\
+MS in Computer Science \hfill 2024--2026 \\
+Master's thesis, \href{https://venkateshdb.github.io/files/bellale-ms-thesis-2026.pdf}{%
+\textit{Offloading the Fully Sharded Data Parallel Reduce-Scatter with Gradient Quantization
+and Error Feedback to the Data Processing Unit}}.
+
+\textbf{Smt. Kashibai Navale College of Engineering} \hfill Pune, India \\
+BE in Computer Engineering \hfill June 2018 -- July 2022
+
+%====================
+% Research Experience
+%====================
+\section*{Research Experience}
+
+\textbf{Flux Research Group, University of Utah} \hfill Salt Lake City, UT \\
+Graduate Research Assistant \hfill Apr. 2025 -- Present
+\begin{itemize}
+  \item Built \href{https://github.com/venkateshdb/smartnic_fsdp}{DPU-FSDP}, a distributed
+        training system that offloads PyTorch FSDP reduce-scatter to a BlueField-2 DPU
+        using GPU-to-DPU DMA and one-sided RDMA.
+  \item Implemented reduction and quantization kernels in C using DOCA, OpenMP, and
+        NEON SIMD. With error feedback, int8 and 1-bit quantization reduced gradient
+        traffic by 4$\times$ and 32$\times$ while matching NCCL training loss and
+        held-out perplexity across four GPT-2 models.
+  \item Identified DPU memory bandwidth as the bottleneck at 100 Gb/s and measured up to a
+        1.20$\times$ speedup over NCCL at 10 Gb/s in a bandwidth sweep.
+  \item Built bare-metal provisioning tools for CloudLab using PXE, cloud-init, and
+        initramfs, with a FastAPI metadata service supporting failover.
+\end{itemize}
+
+\section*{Presentations}
+\href{https://venkateshdb.github.io/files/pytorch-2026-poster.pdf}{%
+\textit{When Does Offloading FSDP's Reduce-Scatter to a DPU Actually Pay Off?}} \\
+Venkatesh Bellale, Ryan Stutsman, Vivek Srikumar, and Robert Ricci. \\
+Poster presented at
+\href{https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule-posters/?id=1295254}{%
+PyTorch Conference North America}, 2026.
+
+\newpage
+
+%====================
+% Industry Experience
+%====================
+\section*{Industry Experience}
+
+\textbf{Persistent Systems} \hfill Pune, India \\
+Software Engineer \hfill July 2022 -- Aug. 2024
+\begin{itemize}
+  \item Built a Scala and MongoDB data purging service for Exabeam and fixed a bug
+        that retained customer data beyond its retention period.
+  \item Fixed memory leaks in Hadoop and ZooKeeper, reducing cluster memory use by
+        40\%.
+  \item Automated patch deployment with Ansible and served as primary on-call
+        engineer for Exabeam's Advanced Analytics.
+\end{itemize}
+
+\Needspace{6\baselineskip}
+\textbf{Probuzz} \hfill Pune, India \\
+Backend Intern \hfill June 2021 -- Sep. 2021
+\begin{itemize}
+  \item Built a payment and subscription API using Python and Django REST Framework.
+  \item Containerized the application with Docker and deployed it on AWS.
+\end{itemize}
+
+%====================
+% Projects
+%====================
+\section*{Projects}
+\textbf{Triton-to-NKI compiler} \hfill
+\href{https://github.com/venkateshdb/CS6969-Fast-and-Verified}{Source code}
+\begin{itemize}
+  \item Developed five MLIR passes to translate Triton kernels to AWS NKI for Trainium.
+  \item Reduced intermediate representation operations from 191 to 55 and verified
+        correctness on tiled matrix multiplication and vector addition.
+\end{itemize}
+
+\Needspace{5\baselineskip}
+\textbf{Fault-Tolerant $B^{\varepsilon}$-Tree Database Engine} \hfill
+\href{https://github.com/venkateshdb/betree-storage-engine}{github.com/venkateshdb/betree-storage-engine}
+\begin{itemize}
+  \item Architected and built a persistent, disk-based $B^{\varepsilon}$-tree key-value store in C++, focusing on write-optimization and data durability.
+  \item Implemented crash recovery using Write-Ahead Logging (WAL) and checkpointing to ensure data integrity and minimize recovery time.
+\end{itemize}
+
+\textbf{KV\_RDMA: RDMA-based Key-Value Store} \hfill
+\href{https://github.com/venkateshdb/KV_RDMA}{github.com/venkateshdb/KV\_RDMA}
+\begin{itemize}
+\item Implemented a high-performance key-value store that uses one sided RDMA READ/WRITE operations to access remote memory regions on the server without involving the remote CPU in the data path, achieving significantly lower latency and higher throughput than a TCP-based KV store.
+\item Designed the client server protocol to use a TCP handshake to exchange RDMA connection and memory registration info.
+\item Evaluated the system on a multi-node CloudLab cluster, benchmarking throughput and latency under varying key distributions and batch sizes.
+
+
+\end{itemize}
+
+%====================
+% Skills
+%====================
+\section*{Skills}
+
+\textbf{Languages} \quad C, C++, CUDA, Go, Python, Scala, Bash \\
+\textbf{Systems and ML} \quad Linux, RDMA, BlueField, DOCA, PyTorch, FSDP, NCCL, Triton, MLIR, LLVM \\
+\textbf{Tools and data} \quad Docker, Git, FastAPI, Django, Grafana, PostgreSQL, MongoDB
+
+%====================
+% Awards & Extracurricular Activity
+%====================
+\section*{Awards and Open Source}
+\begin{itemize}
+  \item Persistent Systems Top Talent (FY24), High Five and Bravo (FY23).
+  \item Google Code-in contributor with FOSSASIA (2016).
+\end{itemize}
+
+\end{document}

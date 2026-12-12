@@ -1,0 +1,21 @@
+<ul class="research-list flat">
+  {{ range .entries }}
+  <li>
+    <article class="research-entry">
+      {{ if eq $.heading "h3" }}
+        <h3>{{ .title }}</h3>
+      {{ else }}
+        <h2>{{ .title }}</h2>
+      {{ end }}
+      <p class="research-byline">{{ .authors }}</p>
+      <p class="research-venue">{{ .type }} · {{ .venue }}, {{ .year }}</p>
+      {{ if $.showSummary }}{{ with .summary }}<p>{{ . }}</p>{{ end }}{{ end }}
+      <ul class="research-links flat">
+        {{ range .links }}
+          <li><a href="{{ .url | relURL }}">{{ .label }}</a></li>
+        {{ end }}
+      </ul>
+    </article>
+  </li>
+  {{ end }}
+</ul>
